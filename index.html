@@ -4,80 +4,208 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TokenOps: FinOps governance for multi-agent AI systems</title>
-<meta name="description" content="TokenOps is FinOps governance for multi-agent AI systems: one budget for a whole agent run, enforced before every model call.">
-<link rel="icon" href="data:,">
-<style>
-  :root { color-scheme: dark; --bg: #0b1416; --panel: #112023; --line: #22393d;
-          --text: #f2f7f7; --muted: #b8cacc; --accent: #2dd4bf; }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6;
-         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main, footer { max-width: 960px; margin: 0 auto; padding: 0 20px; }
-  header { padding: 72px 0 48px; }
-  .brand { color: var(--accent); font-weight: 700; margin: 0 0 12px; }
-  h1 { font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.15; margin: 0 0 20px; }
-  h2 { font-size: 1.5rem; margin: 0 0 20px; }
-  section { padding: 40px 0; border-top: 1px solid var(--line); }
-  .lead { font-size: 1.15rem; color: var(--muted); max-width: 640px; margin: 0 0 28px; }
-  a { color: var(--accent); }
-  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-  .button { display: inline-block; background: var(--accent); color: var(--bg); font-weight: 700;
-            text-decoration: none; padding: 12px 22px; border-radius: 8px; }
-  .grid { display: grid; gap: 16px; padding: 0; margin: 0; list-style: none;
-          grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-  .grid li { background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
-             padding: 20px; }
-  .grid h3 { margin: 0 0 6px; font-size: 1.05rem; color: var(--accent); }
-  .grid p { margin: 0; color: var(--muted); }
-  pre { background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
-        padding: 16px; overflow-x: auto; }
-  code { font-family: ui-monospace, Consolas, monospace; font-size: 0.95rem; }
-  footer { padding-top: 24px; padding-bottom: 48px; border-top: 1px solid var(--line);
-           color: var(--muted); }
-</style>
+<meta name="description" content="TokenOps sets one budget for a whole agent run and enforces it before every model call. Open source, from AgentPlane.">
+<link rel="canonical" href="https://tokenops.theagentplane.org/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tokenops.theagentplane.org/">
+<meta property="og:title" content="TokenOps: FinOps governance for multi-agent AI systems">
+<meta property="og:description" content="TokenOps sets one budget for a whole agent run and enforces it before every model call. Open source, from AgentPlane.">
+<meta property="og:image" content="https://tokenops.theagentplane.org/assets/demo-poster.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-  <header>
-    <p class="brand">TokenOps</p>
+<a class="skip" href="#main">Skip to main content</a>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#main"><img src="assets/logo-96.png" alt="" width="32" height="32">TokenOps</a>
+    <div class="links">
+      <a href="#features">Features</a>
+      <a href="#quickstart">Quickstart</a>
+      <a href="#policies">Policies</a>
+      <a href="#compare">Compare</a>
+      <a class="btn" href="https://github.com/theagentplane/tokenops">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Open source &middot; from AgentPlane</p>
     <h1>FinOps governance for multi-agent AI systems</h1>
-    <p class="lead">An AI agent's workflow can run up cost fast: dozens of small, individually
-      cheap steps that quietly add up. TokenOps sets a single budget for the whole workflow and
-      enforces it before every step.</p>
-    <a class="button" href="https://github.com/theagentplane/tokenops">View on GitHub</a>
-  </header>
+    <p class="lede">An AI agent's workflow can run up cost fast: dozens of small, individually cheap steps that quietly add up. TokenOps sets a single budget for the whole workflow and enforces it before every step.</p>
+    <div class="actions">
+      <a class="btn solid" href="#quickstart">Get started</a>
+      <a class="btn" href="https://github.com/theagentplane/tokenops">View on GitHub</a>
+    </div>
+    <p class="install"><code>pip install agent-tokenops</code></p>
+    <figure>
+      <video controls muted playsinline preload="none" poster="assets/demo-poster.png">
+        <source src="assets/demo.webm" type="video/webm">
+        <a href="assets/demo.webm">Watch the demo</a>
+      </video>
+      <figcaption>Same task, run twice: ungoverned it completes over budget, governed it halts within the cap.</figcaption>
+    </figure>
+  </div>
+</header>
 
-  <section aria-labelledby="features">
-    <h2 id="features">What it does</h2>
+<section class="muted" aria-label="Featured in">
+  <div class="wrap">
+    <p class="label">Featured in</p>
+    <div class="grid">
+<a class="card press" href="https://www.linkedin.com/posts/microsoft-developers_who-spent-all-the-tokens-tokenops-gives-activity-7499191980715982848-224b"><small>Microsoft Developer</small><strong>Who spent all the tokens?</strong></a>
+<a class="card press" href="https://commandline.microsoft.com/tokenops-real-time-run-scoped-cost-control-ai-agents/"><small>Command Line, a Microsoft publication</small><strong>Real-time, run-scoped cost control for AI agents</strong></a>
+<a class="card press" href="https://www.youtube.com/watch?v=GJX19pNhmSw"><small>AI Engineer World's Fair</small><strong>Talk: FinOps for AI Agents</strong></a>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <p class="label">Core features</p>
+    <h2>One budget, checked before every call</h2>
     <ul class="grid">
-      <li><h3>Enforced before the call</h3><p>The budget is checked before each model call, and
-        the run is halted when it is out.</p></li>
-      <li><h3>Run-scoped budget</h3><p>It governs the run, a full agent workflow, not a single
-        request.</p></li>
-      <li><h3>Shared across processes</h3><p>Point every agent at the AgentPlane control plane to
-        share one budget.</p></li>
-      <li><h3>Steers, not just stops</h3><p>Policies can change the next call as well as halt
-        the run.</p></li>
-      <li><h3>Tool calls count too</h3><p>Search results and file reads that land in the
-        next prompt are real spend, and get counted.</p></li>
-      <li><h3>Policies you can extend</h3><p>Ten policies are included, and you can add your
-        own.</p></li>
+<li class="card"><h3>Enforced pre-call</h3><p>Checks the running total before each call, not after. It refuses the call that would break the budget.</p></li>
+<li class="card"><h3>Run-scoped budget</h3><p>One cap for the whole workflow, not per request, so cheap calls cannot quietly add up.</p></li>
+<li class="card"><h3>Shared across processes</h3><p>Research, summarize and review can be three services and still draw from one ledger.</p></li>
+<li class="card"><h3>Steers, not just stops</h3><p>Shrinks the next prompt, swaps to a cheaper model, or flags a loop. Stopping is the last resort.</p></li>
+<li class="card"><h3>Nothing hides in a tool call</h3><p>Search results and file reads that land in the next prompt are real spend, and get counted.</p></li>
+<li class="card"><h3>Governance out of the box</h3><p>Documented policies cover the common ways a run goes wrong. Add your own alongside.</p></li>
     </ul>
-  </section>
+  </div>
+</section>
 
-  <section aria-labelledby="try">
-    <h2 id="try">Try it</h2>
-    <p>Requires Python 3.10+. The demo runs a governed agent in process, with no server and no
-      API keys.</p>
+<section id="quickstart" class="muted">
+  <div class="wrap">
+    <p class="label">Quickstart</p>
+    <h2>Put it in your agent</h2>
+    <p class="sub">Requires Python 3.10+. Try a governed agent in process, with no server and no API keys:</p>
     <pre><code>pip install agent-tokenops
 python -m tokenops.demo</code></pre>
-    <p>For your own agent, start with the
-      <a href="https://github.com/theagentplane/tokenops#-quickstart">Quickstart</a>.</p>
-  </section>
+    <p class="sub">For your own agent, wrap the model call once, then hand the wrapped version to your agent:</p>
+    <pre><code>from tokenops import tokenops_run
+from tokenops.capabilities import wrap_complete
+from tokenops.framework import Halt
+from tokenops.providers import complete
+
+GOVERNANCE = {"governance": {
+    "budgets": [{"id": "run_llm_cap", "limit_micros": 2_000_000,
+                 "dimension": "trace"}],
+    "policies": {"cost_budget": {"budget": "run_llm_cap"},
+                 "pre_call_worst_case": {"budget": "run_llm_cap"}},
+}}
+
+with tokenops_run(config=GOVERNANCE, service="my-agent", intent="research",
+                  provider="openai", model="gpt-4o") as bound:
+    governed = wrap_complete(
+        bound.governor, bound.controls, bound.attr,
+        provider="openai", model="gpt-4o",
+        dispatch=complete, service="my-agent",
+    )
+    try:
+        agent.run(..., complete_fn=governed)  # pass governed, not complete
+    except Halt as stopped:
+        print(f"run stopped: {stopped}")</code></pre>
+    <p class="sub">Prefer your coding assistant to do it? Point it at the <a href="https://github.com/theagentplane/tokenops/blob/main/.claude/skills/integrate-tokenops/SKILL.md">integration skill</a>.</p>
+    <div class="grid two">
+      <div class="card"><h3>Share one budget</h3><p>Point every agent at the AgentPlane <a href="https://github.com/theagentplane/control-plane">control plane</a>, which holds governance configuration, the shared ledger and the run list.</p></div>
+      <div class="card"><h3>Claude Code: why am I hitting my limit?</h3><p>The plugin shows where your usage goes and what to change, from your own session logs, on your machine. <a href="https://github.com/theagentplane/tokenops/blob/main/integrations/claude-code/README.md">Install the plugin</a>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="policies">
+  <div class="wrap">
+    <p class="label">Policies</p>
+    <h2>What can govern a run</h2>
+    <p class="sub">Each policy has its own page. Some are on by default, others are opt-in.</p>
+    <div class="grid">
+<div class="card"><h3>Budgets and ceilings</h3><ul class="policies">
+<li><a href="https://github.com/theagentplane/tokenops/blob/main/docs/policies/cost_budget.md">Cost budget</a><span>The guarantee.</span></li>
+<li><a href="https://github.com/theagentplane/tokenops/blob/main/docs/policies/pre_call_worst_case.md">Pre-call worst case</a><span>A preventive ceiling.</span></li>
+<li><a href="https://github.com/theagentplane/tokenops/blob/main/docs/policies/step_cap.md">Step cap</a><span>A configurable step ceiling.</span></li>
+<li><a href="https://github.com/theagentplane/tokenops/blob/main/docs/policies/time_budget.md">Time budget</a><span>An opt-in wall-clock ceiling.</span></li>
+<li><a href="https://github.com/theagentplane/tokenops/blob/main/docs/policies/concurrency_cap.md">Concurrency cap</a><span>An infrastructure shield, not a cost lever.</span></li>
+</ul></div>
+<div class="card"><h3>Context and output</h3><ul class="policies">
+<li><a href="https://github.com/theagentplane/tokenops/blob/main/docs/policies/context_compaction.md">Context compaction</a><span>Keep the prompt lean and cache-friendly.</span></li>
+<li><a href="https://github.com/theagentplane/tokenops/blob/main/docs/policies/tool_output_cap.md">Tool output cap</a><span>Keep a giant tool payload out of context.</span></li>
+<li><a href="https://github.com/theagentplane/tokenops/blob/main/docs/policies/tool_output_prune.md">Tool output prune</a><span>Hide what a coding agent rarely needs from a tool result.</span></li>
+<li><a href="https://github.com/theagentplane/tokenops/blob/main/docs/policies/output_runaway.md">Output runaway</a><span>Heals, never halts.</span></li>
+</ul></div>
+<div class="card"><h3>Behaviour and guidance</h3><ul class="policies">
+<li><a href="https://github.com/theagentplane/tokenops/blob/main/docs/policies/progress_guard.md">Progress guard</a><span>The last-resort unstick.</span></li>
+<li><a href="https://github.com/theagentplane/tokenops/blob/main/docs/policies/tool_fix.md">Tool fix</a><span>A cheap defensive check for hallucinated tool calls.</span></li>
+<li><a href="https://github.com/theagentplane/tokenops/blob/main/docs/policies/budget_pace.md">Budget pace</a><span>Tell the model how much of a soft budget it has used, and how fast.</span></li>
+<li><a href="https://github.com/theagentplane/tokenops/blob/main/docs/policies/cost_guard.md">Cost guard</a><span>Proof of concept: instruction-based minimization.</span></li>
+</ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="compare" class="muted">
+  <div class="wrap">
+    <p class="label">How it compares</p>
+    <h2>It governs the run</h2>
+    <p class="sub">TokenOps is not a gateway or a tracing dashboard. It sits alongside the tools you already use for routing and observability.</p>
+    <div class="scroll" tabindex="0">
+      <table>
+        <thead><tr><td></td><th scope="col" class="us">TokenOps</th><th scope="col">LiteLLM / Portkey / AI Gateway</th><th scope="col">Langfuse</th></tr></thead>
+        <tbody>
+<tr><th scope="row">Primary focus</th><td class="us">Run</td><td>Request</td><td>Trace</td></tr>
+<tr><th scope="row">Multi-agent workflow as one unit</th><td class="us">Yes</td><td>No</td><td>Partial</td></tr>
+<tr><th scope="row">Budget enforcement in-path</th><td class="us">Yes</td><td>Yes</td><td>No</td></tr>
+<tr><th scope="row">Steer next call (mutate / inject)</th><td class="us">Yes</td><td>Partial</td><td>No</td></tr>
+<tr><th scope="row">Shared ledger across processes</th><td class="us">Yes</td><td>&mdash;</td><td>&mdash;</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sub">What it does not do: replace your LLM gateway, replace <a href="https://github.com/theagentplane/chronicle">Chronicle</a>'s record-and-replay, or host a SaaS control plane for you. <a href="https://github.com/theagentplane/tokenops/blob/main/docs/product/comparison.md">Longer comparison</a>.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap founders">
+    <div>
+      <h2>Built by Susheem &amp; Tisha</h2>
+      <p class="sub">Part of <a href="https://theagentplane.github.io/">AgentPlane</a>: open-source infrastructure for teams running AI agents in production.</p>
+    </div>
+    <div class="people">
+      <a href="https://www.linkedin.com/in/susheemkoul/"><img src="assets/susheem-koul.jpg" alt="" width="32" height="32">Susheem Koul</a>
+      <a href="https://www.linkedin.com/in/tisha-chawla/"><img src="assets/tisha-chawla.jpg" alt="" width="32" height="32">Tisha Chawla</a>
+    </div>
+  </div>
+</section>
+
+<section class="cta muted">
+  <div class="wrap">
+    <h2>Open to contribution</h2>
+    <p class="sub">Policies, actuators and the shared ledger are all open to extension.</p>
+    <div class="actions">
+      <a class="btn solid" href="https://github.com/theagentplane/tokenops/blob/main/CONTRIBUTING.md">Contributing guide</a>
+      <a class="btn" href="https://join.slack.com/t/theagentplane/shared_invite/zt-47lqx2xtc-0idr1cuLNJ_JDTgqxDiUsg">Join Slack</a>
+      <a class="btn" href="https://github.com/theagentplane/tokenops/discussions">Discussions</a>
+      <a class="btn" href="https://calendly.com/theagentplane/theagentplane">Office hours</a>
+    </div>
+  </div>
+</section>
 </main>
+
 <footer>
-  Open source under the MIT License.
-  <a href="https://github.com/theagentplane/tokenops">github.com/theagentplane/tokenops</a>
+  <div class="wrap">
+    <span>&copy; 2026 AgentPlane. TokenOps is MIT licensed.</span>
+    <span class="links">
+      <a href="https://github.com/theagentplane/tokenops">GitHub</a>
+      <a href="https://pypi.org/project/agent-tokenops/">PyPI</a>
+      <a href="https://theagentplane.github.io/">AgentPlane</a>
+      <a href="https://github.com/theagentplane/tokenops/blob/main/SECURITY.md">Security</a>
+    </span>
+  </div>
 </footer>
 </body>
 </html>

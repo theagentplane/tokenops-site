@@ -1,6 +1,9 @@
 # tokenops-site
 
-The landing page for [TokenOps](https://github.com/theagentplane/tokenops).
+The website for [TokenOps](https://github.com/theagentplane/tokenops), served by GitHub Pages
+from `main` at <https://tokenops.theagentplane.org>.
 
-It is a single self-contained file, `index.html`, with no build step. Open it in a browser to
-preview it.
+Plain HTML and CSS with no build step: `index.html`, `style.css` and `assets/`. Open `index.html`
+in a browser to preview it. Pushing to `main` publishes the site.
+
+Copy comes from the TokenOps README and policy docs. Update it here when those change.
