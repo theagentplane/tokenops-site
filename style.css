@@ -70,6 +70,19 @@ td { color: var(--dim); }
 .steps .card { counter-increment: step; }
 .steps h3::before { content: counter(step); display: inline-grid; place-items: center; width: 26px; height: 26px; margin-right: 10px; border-radius: 50%; background: var(--soft); color: var(--accent); font-family: var(--mono); font-size: 13px; }
 .actions.start { justify-content: flex-start; margin-top: 28px; }
+.proof { max-width: 68ch; margin: 20px 0 0; padding: 14px 18px; border-left: 3px solid var(--accent); background: var(--soft); border-radius: 0 8px 8px 0; color: var(--text); font-size: 15px; }
+.proof strong { color: var(--accent); }
+.faq { max-width: 760px; margin-top: 44px; }
+.faq h3 { margin-bottom: 8px; }
+.faq details { border-top: 1px solid var(--line); }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; padding: 14px 0; font-weight: 500; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-family: var(--mono); color: var(--accent); }
+.faq details[open] summary::after { content: "\2212"; }
+.faq summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.faq details p { color: var(--dim); margin: 0 0 16px; max-width: 68ch; }
+div.press:hover { border-color: var(--line); }
 .cta { text-align: center; }
 .cta .sub { margin: 0 auto 24px; }
 footer { padding: 32px 0; font-family: var(--mono); font-size: 12.5px; color: var(--dim); }
