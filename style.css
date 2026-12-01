@@ -35,6 +35,10 @@ h3 { font-size: 17px; }
 .sub { color: var(--dim); max-width: 68ch; }
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .install code { display: inline-block; color: var(--dim); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 6px 14px; margin-top: 8px; }
+.featured { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; max-width: 860px; margin: 28px auto 0; }
+.featured .label { margin: 0 6px 0 0; }
+.featured a, .featured .item { font-family: var(--mono); font-size: 13px; color: var(--text); text-decoration: none; padding: 7px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; }
+.featured a:hover { border-color: var(--accent); color: var(--accent); }
 figure { max-width: 860px; margin: 40px auto 0; }
 video { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--card); box-shadow: 0 16px 40px rgba(0, 0, 0, .45); }
 figcaption { font-size: 14px; color: var(--dim); margin-top: 12px; }
